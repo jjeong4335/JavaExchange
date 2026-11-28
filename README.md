@@ -3,6 +3,15 @@
 **A multi-user limit order book trading system**
 NYU Tandon — Introduction to Java (CS6103) — final project
 
+**At a glance**
+
+| | |
+|---|---|
+| **What** | Multi-user limit order book: Swing clients over TCP, price-time priority matching per instrument, trades broadcast instantly and settled asynchronously in one atomic database transaction |
+| **Stack** | Java 21 (records, pattern matching), TCP sockets, Swing, H2 (JDBC), concurrency with a single-threaded engine and a dedicated persistence thread |
+| **Results** | Matching engine throughput ~130K → ~1.39M orders/s (about 10×) after fixing the depth snapshot from O(orders) to O(levels), with the same 779,162 trades from 1,000,000 orders · race-condition tests with 40 threads in-process and 20 TCP clients |
+
+
 Multiple users each run a Swing client and connect over TCP to a central exchange server. Users submit limit orders; the server maintains a live order book per instrument and matches incoming orders against resting orders by price-time priority. Each execution is published to all connected clients immediately, then settled asynchronously inside one atomic database transaction.
 
 ---
